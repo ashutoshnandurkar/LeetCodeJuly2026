@@ -1,0 +1,31 @@
+ // tried this - more time to execute
+ public int[] twoSum (int[] nums, int twoSumtarget) {
+        for(int i= 0; i< nums.length; i++)
+        {
+            for(int j = i+1; j< nums.length; j++)
+            {
+                if(nums[i] + nums[j] == twoSumtarget)
+                {
+                    return new int[]{i, j};
+                }
+            }
+        }
+        return new int[2];
+    }
+
+// way less time than previous logic 
+ public int[] twoSum (int[] nums, int twoSumtarget) {
+
+        for(int i= 1; i< nums.length; i++)
+
+        {
+            for(int j = i; j< nums.length; j++)
+            {
+                if(nums[j-i] + nums[j] == twoSumtarget)
+                {
+                    return new int[]{j, j-i};
+                }
+            }
+        }
+        return new int[2];
+    }
